@@ -1,4 +1,4 @@
-# zk-sum-product
+# zk-circuits
 
 ## Powers of tau ceremony
 
