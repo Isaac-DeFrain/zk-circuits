@@ -6,8 +6,14 @@
   "author": "Isaac DeFrain",
   "type": "commonjs",
   "main": "index.js",
-  "scripts": {},
-  "devDependencies": {
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "circuit": "bash scripts/circuit.sh",
+    "witness": "bash scripts/witness.sh",
+    "prove": "bash scripts/prove.sh",
+    "verify": "bash scripts/verify.sh"
+  },
+  "dependencies": {
     "snarkjs": "^0.7.6"
   }
 }
