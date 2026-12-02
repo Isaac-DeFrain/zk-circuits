@@ -15,7 +15,3 @@ template SumProduct() {
 }
 
 component main = SumProduct();
-
-// snarkjs powersoftau new bn128 10 outputs/pot10_0000.ptau
-// snarkjs powersoftau contribute outputs/pot10_0000.ptau outputs/pot10_0001.ptau --name="first" -e="random"
-// snarkjs powersoftau prepare phase2 outputs/pot10_0001.ptau outputs/pot10.ptau
