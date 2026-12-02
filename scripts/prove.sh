@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Generate a Groth16 proof and public signals from the witness.
+# Usage: prove.sh [circuit]
 set -euo pipefail
 
-CIRCUIT="${CIRCUIT:-sum_product}"
-OUT_DIR="${OUT_DIR:-outputs}"
+# shellcheck source=scripts/common.sh
+source "$(dirname "$0")/common.sh" "$@"
 
 final_zkey="$OUT_DIR/${CIRCUIT}_final.zkey"
 witness="$OUT_DIR/witness.wtns"
@@ -13,7 +14,7 @@ public="$OUT_DIR/public.json"
 # check required files exist
 for required in "$final_zkey" "$witness"; do
   if [[ ! -f "$required" ]]; then
-    echo "Missing $required (run 'npm run circuit' and 'npm run witness' first)" >&2
+    echo "Missing $required (run 'npm run circuit -- $CIRCUIT' and 'npm run witness -- $CIRCUIT' first)" >&2
     exit 1
   fi
 done

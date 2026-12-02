@@ -1,41 +1,53 @@
 # zk-circuits
 
+Each circuit's artifacts live in `outputs/<circuit>/`.
+
+Inputs are assumed to live in `inputs/`.
+
 ## Powers of tau ceremony
 
-Generate powers of tau
+Generate powers of tau (shared by all circuits). See [`setup.sh`](/scripts/setup.sh).
 
 ```shell
 npm run setup
 ```
 
-## Circuit-specific Groth16 setup
+## Compile a circuit
 
-Generate the proving and verification keys
+Compile into the circuit's output directory. See [`compile.sh`](/scripts/compile.sh).
 
 ```shell
-npm run circuit
+npm run compile -- $CIRCUIT
+```
+
+## Circuit-specific setup
+
+Generate the [Groth16](https://alinush.github.io/groth16) proving and verification keys. See [`circuit.sh`](/scripts/circuit.sh).
+
+```shell
+npm run circuit -- $CIRCUIT
 ```
 
 ## Generate a witness
 
-Uses `inputs/input.json` by default; pass another input file after `--`
+Generates the witness to `outputs/<circuit>/witness.wtns`. See [`witness.sh`](/scripts/witness.sh).
 
 ```shell
-npm run witness
+npm run witness -- $CIRCUIT
 ```
 
 ## Generate a proof
 
-Generate `outputs/proof.json` and `outputs/public.json` from the witness
+Generate proof and public outputs from the witness. See [`prove.sh`](/scripts/prove.sh).
 
 ```shell
-npm run prove
+npm run prove -- $CIRCUIT
 ```
 
 ## Verify
 
-Check `outputs/proof.json` and `outputs/public.json` against the verification key
+Check proof and public outputs against the verification key. See [`verify.sh`](/scripts/verify.sh).
 
 ```shell
-npm run verify
+npm run verify -- $CIRCUIT
 ```
