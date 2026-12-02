@@ -1,0 +1,19 @@
+# npm
+node_modules/
+npm-debug.log*
+
+# circom / snarkjs build artifacts
+outputs/
+*.r1cs
+*.sym
+*.wasm
+*.wtns
+*.ptau
+*.zkey
+*_js/
+*_cpp/
+
+# nix / direnv
+result
+result-*
+.direnv/

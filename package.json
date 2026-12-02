@@ -1,0 +1,13 @@
+{
+  "name": "zk-sum-product",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Isaac DeFrain",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {},
+  "devDependencies": {
+    "snarkjs": "^0.7.6"
+  }
+}
