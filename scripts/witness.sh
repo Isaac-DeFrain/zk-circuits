@@ -12,6 +12,7 @@ generator="$js_dir/generate_witness.js"
 wasm="$js_dir/$CIRCUIT.wasm"
 witness="$OUT_DIR/witness.wtns"
 
+# check required files exist
 for required in "$input" "$generator" "$wasm"; do
   if [[ ! -f "$required" ]]; then
     echo "Missing $required (compile the circuit with --wasm and check the input path)" >&2
@@ -19,6 +20,7 @@ for required in "$input" "$generator" "$wasm"; do
   fi
 done
 
+# generate witness with generate_witness.js
 node "$generator" "$wasm" "$input" "$witness"
 
 echo "Wrote $witness"
