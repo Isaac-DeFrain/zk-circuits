@@ -12,9 +12,11 @@
     "circuit": "bash scripts/circuit.sh",
     "witness": "bash scripts/witness.sh",
     "prove": "bash scripts/prove.sh",
-    "verify": "bash scripts/verify.sh"
+    "verify": "bash scripts/verify.sh",
+    "test": "node --test src/**/*.test.js"
   },
   "dependencies": {
+    "poseidon-lite": "0.3.0",
     "snarkjs": "^0.7.6"
   }
 }
