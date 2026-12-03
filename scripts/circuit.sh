@@ -3,7 +3,7 @@
 # Usage: circuit.sh [circuit] (defaults to sum_product)
 set -euo pipefail
 
-POWER="${POWER:-10}"
+POWER="${POWER:-12}"
 
 # shellcheck source=scripts/common.sh
 source "$(dirname "$0")/common.sh" "$@"

@@ -2,7 +2,7 @@
 # Run a local powers of tau ceremony (phase 1) with 2-10 random contributions.
 set -euo pipefail
 
-POWER="${POWER:-10}"
+POWER="${POWER:-12}"
 OUT_DIR="${OUT_DIR:-outputs}"
 MIN_CONTRIBUTIONS=2
 MAX_CONTRIBUTIONS=10

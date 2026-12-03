@@ -15,4 +15,4 @@ if [[ ! -f "$source_file" ]]; then
 fi
 
 # compile circuit
-circom "$source_file" --r1cs --wasm --sym -o "$OUT_DIR"
+circom "$source_file" --r1cs --wasm --sym -l node_modules -o "$OUT_DIR"
