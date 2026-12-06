@@ -22,6 +22,26 @@ for required in "$r1cs" "$ptau"; do
   fi
 done
 
+# read a count from 'snarkjs r1cs info' output, e.g. r1cs_count "Constraints"
+r1cs_count() {
+  awk -F': ' -v label="# of $1" '{ gsub(/\033\[[0-9;]*m/, "") } $0 ~ label { print $NF }' <<<"$r1cs_info"
+}
+
+# check the ceremony is big enough, using snarkjs's rule:
+# floor(log2(constraints + public inputs + outputs)) + 1 <= POWER
+r1cs_info="$(npx snarkjs r1cs info "$r1cs")"
+signals=$(($(r1cs_count "Constraints") + $(r1cs_count "Public Inputs") + $(r1cs_count "Outputs")))
+required_power=0
+
+while (((1 << required_power) <= signals)); do
+  required_power=$((required_power + 1))
+done
+
+if ((required_power > POWER)); then
+  echo "$OUT_DIR needs POWER>=$required_power (run 'POWER=$required_power npm run setup' and 'POWER=$required_power npm run circuit -- $CIRCUIT')" >&2
+  exit 1
+fi
+
 # groth16 setup
 npx snarkjs groth16 setup "$r1cs" "$ptau" "$initial_zkey"
 
