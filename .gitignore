@@ -13,6 +13,9 @@ outputs/
 *_js/
 *_cpp/
 
+# lean
+lean/.lake/
+
 # nix / direnv
 result
 result-*

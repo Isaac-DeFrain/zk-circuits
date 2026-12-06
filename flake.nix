@@ -1,5 +1,5 @@
 {
-  description = "ZK sum product dev";
+  description = "zk-circuits dev";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -15,6 +15,7 @@
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             circom
+            elan
             nodejs_24
             openssl
             shellcheck

@@ -2,8 +2,11 @@
 
 This repo includes:
 
-- [merkle_proof](./circuits/merkle_proof.circom) - circom circuit for verifying a Merkle proof
-- [sum_product](./circuits/sum_product.circom) - simple circom circuit for generating sum and product
+- [circom](https://github.com/iden3/circom)
+  - [sum_product](./circuits/sum_product.circom) - simple circom circuit for generating sum and product
+  - [merkle_proof](./circuits/merkle_proof.circom) - circom circuit for verifying a Merkle proof
+- [clean](https://github.com/Verified-zkEVM/clean)
+  - [sum_product_clean](./lean/ZkCircuits/SumProduct.lean) - the same simple [sum_product](./circuits/sum_product.circom) circuit
 
 Each circuit's artifacts output from the following scripts live in `outputs/$CIRCUIT/`.
 
@@ -17,9 +20,11 @@ Generate powers of tau (shared by all circuits). See [`setup.sh`](/scripts/setup
 npm run setup
 ```
 
-## Compile circuit
+This only needs to be run once for a larger enough power, 12 should do the trick.
 
-Compile into the circuit's output directory. See [`compile.sh`](/scripts/compile.sh).
+## Compile circom circuit
+
+Compile [circom](./circuits/) circuit into its output directory. See [`compile.sh`](/scripts/compile.sh).
 
 ```shell
 npm run compile -- $CIRCUIT
@@ -56,3 +61,23 @@ Verify proof and public outputs against the verification key. See [`verify.sh`](
 ```shell
 npm run verify -- $CIRCUIT
 ```
+
+## Compile clean circuit
+
+Compile [clean](./lean/ZkCircuits/) circuit into `outputs/${CIRCUIT}_clean/`. See [`compile-clean.sh`](/scripts/compile-clean.sh).
+
+Requires a clone of [Clean](https://github.com/Verified-zkEVM/clean) at `../clean`. Build it once (fetches the Mathlib cache and builds Clean from source, so the first build is slow):
+
+```shell
+cd lean && lake exe cache get && lake build
+```
+
+Then compile, and use `${CIRCUIT}_clean` for the remaining steps:
+
+```shell
+npm run compile-clean -- $CIRCUIT
+```
+
+The witness step needs the input passed explicitly, e.g. `npm run witness -- sum_product_clean inputs/sum_product.json`.
+
+Clean declares every circuit input as public, so `public.json` also contains the inputs (`["7", "12", "3", "4"]` instead of circom's `["7", "12"]`). The inputs are not hidden by the proof.

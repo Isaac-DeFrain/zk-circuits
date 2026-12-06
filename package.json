@@ -8,6 +8,7 @@
   "main": "index.js",
   "scripts": {
     "compile": "bash scripts/compile.sh",
+    "compile-clean": "bash scripts/compile-clean.sh",
     "setup": "bash scripts/setup.sh",
     "circuit": "bash scripts/circuit.sh",
     "witness": "bash scripts/witness.sh",
