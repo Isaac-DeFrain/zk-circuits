@@ -3,14 +3,45 @@
 This repo includes:
 
 - [circom](https://github.com/iden3/circom)
-  - [sum_product](./circuits/sum_product.circom) - simple circom circuit for generating sum and product
-  - [merkle_proof](./circuits/merkle_proof.circom) - circom circuit for verifying a Merkle proof
+  - [sum_product](./circuits/sum_product.circom) - simple circuit for generating sum and product
+  - [poly](./circuits/poly.circom) - simple circuit for computing $x^3 + x + 5$
+  - [merkle_proof](./circuits/merkle_proof.circom) - circuit for verifying a Merkle proof
 - [clean](https://github.com/Verified-zkEVM/clean)
   - [sum_product_clean](./lean/ZkCircuits/SumProduct.lean) - the same simple [sum_product](./circuits/sum_product.circom) circuit
 
 Each circuit's artifacts output from the following scripts live in `outputs/<circuit>/`.
 
 Inputs are assumed to live in `inputs/`.
+
+## Typical workflow
+
+After you have run the [powers of tau setup](#powers-of-tau-ceremony), a typical workflow is as follows:
+
+- circom circuit
+
+  ```shell
+  # circuit: /circuits/circuit.circom
+  # inputs:  /inputs/circuit.json
+
+  npm run compile -- circuit  # generates r1cs
+  npm run circuit -- circuit  # generates keys
+  npm run witness -- circuit  # generates witness
+  npm run prove   -- circuit  # generates proof
+  npm run verify  -- circuit  # verifies proof
+  ```
+
+- clean circuit
+
+  ```shell
+  # circuit: /lean/ZkCircuits/Circuit.lean
+  # inputs:  /inputs/circuit.json
+
+  npm run compile-clean -- circuit  # generates r1cs
+  npm run circuit -- circuit_clean  # generates keys
+  npm run witness -- circuit_clean  # generates witness
+  npm run prove   -- circuit_clean  # generates proof
+  npm run verify  -- circuit_clean  # verifies proof
+  ```
 
 ## Powers of tau ceremony
 
@@ -20,7 +51,7 @@ Generate powers of tau (shared by all circuits). See [`setup.sh`](/scripts/setup
 npm run setup
 ```
 
-This only needs to be run once for a larger enough power, 12 should do the trick.
+This only needs to be run once for a large enough power, 12 should do the trick.
 
 ## Compile circom circuit
 
@@ -86,7 +117,7 @@ See [lakefile](/lean/lakefile.lean) for naming conventions.
 
 ## R1CS info
 
-For more information about a R1CS compiled circuit `<circuit>.r1cs`, run
+For more information about a R1CS compiled circuit `outputs/<circuit>/<circuit>.r1cs`
 
 ```shell
 npx snarkjs r1cs info outputs/<circuit>/<circuit>.r1cs
