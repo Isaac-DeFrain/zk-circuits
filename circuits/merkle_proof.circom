@@ -2,7 +2,7 @@ pragma circom 2.2.3;
 
 include "circomlib/circuits/poseidon.circom";
 
-// 
+// swap inputs iff s == 1
 template Selector() {
     signal input in[2];
     signal input s;

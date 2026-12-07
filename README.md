@@ -8,7 +8,7 @@ This repo includes:
 - [clean](https://github.com/Verified-zkEVM/clean)
   - [sum_product_clean](./lean/ZkCircuits/SumProduct.lean) - the same simple [sum_product](./circuits/sum_product.circom) circuit
 
-Each circuit's artifacts output from the following scripts live in `outputs/$CIRCUIT/`.
+Each circuit's artifacts output from the following scripts live in `outputs/<circuit>/`.
 
 Inputs are assumed to live in `inputs/`.
 
@@ -27,7 +27,7 @@ This only needs to be run once for a larger enough power, 12 should do the trick
 Compile [circom](./circuits/) circuit into its output directory. See [`compile.sh`](/scripts/compile.sh).
 
 ```shell
-npm run compile -- $CIRCUIT
+npm run compile -- <circuit>
 ```
 
 ## Circuit-specific setup
@@ -35,7 +35,7 @@ npm run compile -- $CIRCUIT
 Generate the [Groth16](https://alinush.github.io/groth16) proving and verification keys. See [`circuit.sh`](/scripts/circuit.sh).
 
 ```shell
-npm run circuit -- $CIRCUIT
+npm run circuit -- <circuit>
 ```
 
 ## Generate witness
@@ -43,7 +43,7 @@ npm run circuit -- $CIRCUIT
 Generates the witness output. See [`witness.sh`](/scripts/witness.sh).
 
 ```shell
-npm run witness -- $CIRCUIT
+npm run witness -- <circuit>
 ```
 
 ## Generate proof
@@ -51,7 +51,7 @@ npm run witness -- $CIRCUIT
 Generate proof and public outputs from the witness. See [`prove.sh`](/scripts/prove.sh).
 
 ```shell
-npm run prove -- $CIRCUIT
+npm run prove -- <circuit>
 ```
 
 ## Verify proof
@@ -59,12 +59,12 @@ npm run prove -- $CIRCUIT
 Verify proof and public outputs against the verification key. See [`verify.sh`](/scripts/verify.sh).
 
 ```shell
-npm run verify -- $CIRCUIT
+npm run verify -- <circuit>
 ```
 
 ## Compile clean circuit
 
-Compile [clean](./lean/ZkCircuits/) circuit into `outputs/${CIRCUIT}_clean/`. See [`compile-clean.sh`](/scripts/compile-clean.sh).
+Compile [clean](./lean/ZkCircuits/) circuit into `outputs/<circuit>_clean/`. See [`compile-clean.sh`](/scripts/compile-clean.sh).
 
 Requires a clone of [Clean](https://github.com/Verified-zkEVM/clean) at `../clean`. Build it once (fetches the Mathlib cache and builds Clean from source, so the first build is slow):
 
@@ -72,12 +72,22 @@ Requires a clone of [Clean](https://github.com/Verified-zkEVM/clean) at `../clea
 cd lean && lake exe cache get && lake build
 ```
 
-Then compile, and use `${CIRCUIT}_clean` for the remaining steps:
+Then compile, and use `<circuit>_clean` for the remaining steps:
 
 ```shell
-npm run compile-clean -- $CIRCUIT
+npm run compile-clean -- <circuit>
 ```
 
 The witness step needs the input passed explicitly, e.g. `npm run witness -- sum_product_clean inputs/sum_product.json`.
 
 Clean declares every circuit input as public, so `public.json` also contains the inputs (`["7", "12", "3", "4"]` instead of circom's `["7", "12"]`). The inputs are not hidden by the proof.
+
+See [lakefile](/lean/lakefile.lean) for naming conventions.
+
+## R1CS info
+
+For more information about a R1CS compiled circuit `<circuit>.r1cs`, run
+
+```shell
+npx snarkjs r1cs info outputs/<circuit>/<circuit>.r1cs
+```
