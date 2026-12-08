@@ -9,6 +9,7 @@ This repo includes:
 - [clean](https://github.com/Verified-zkEVM/clean)
   - [sum_product_clean](./lean/ZkCircuits/SumProduct.lean) - the same simple [sum_product](./circuits/sum_product.circom) circuit
   - [poly_clean](./lean/ZkCircuits/Poly.lean) - the same simple [poly](./circuits/poly.circom) circuit
+  - [merkle_proof_clean](./lean/ZkCircuits/MerkleProof.lean) - the same [merkle_proof](./circuits/merkle_proof.circom) circuit
 
 Each circuit's artifacts output from the following scripts live in `outputs/<circuit>/`.
 
