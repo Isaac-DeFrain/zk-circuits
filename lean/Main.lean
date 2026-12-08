@@ -1,5 +1,6 @@
 module
 
+import ZkCircuits.MerkleProof
 import ZkCircuits.Poly
 import ZkCircuits.SumProduct
 
@@ -22,7 +23,8 @@ structure Artifacts where
 
 def circuits : List (String × Artifacts) := [
   ("sum_product", ⟨SumProduct.wasm, SumProduct.r1cs⟩),
-  ("poly", ⟨Poly.wasm, Poly.r1cs⟩)
+  ("poly", ⟨Poly.wasm, Poly.r1cs⟩),
+  ("merkle_proof", ⟨MerkleProof.wasm, MerkleProof.r1cs⟩),
 ]
 
 def unwrap (what : String) : Except String ByteArray → IO ByteArray
