@@ -15,6 +15,7 @@
     "prove": "bash scripts/prove.sh",
     "verify": "bash scripts/verify.sh",
     "r1cs-info": "bash scripts/r1cs-info.sh",
+    "complete": "bash scripts/complete.sh",
     "test": "node --test src/**/*.test.js"
   },
   "dependencies": {

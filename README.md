@@ -44,6 +44,13 @@ After you have run the [powers of tau setup](#powers-of-tau-ceremony), a typical
   npm run verify  -- circuit_clean  # verifies proof
   ```
 
+Or run all steps at once (`circuit_clean` compiles the Clean circuit). See [`complete.sh`](/scripts/complete.sh).
+
+```shell
+npm run complete -- circuit
+npm run complete -- circuit_clean
+```
+
 ## Powers of tau ceremony
 
 Generate powers of tau (shared by all circuits). See [`setup.sh`](/scripts/setup.sh).
