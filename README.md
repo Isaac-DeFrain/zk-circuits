@@ -110,7 +110,7 @@ Then compile, and use `<circuit>_clean` for the remaining steps:
 npm run compile-clean -- <circuit>
 ```
 
-The witness step needs the input passed explicitly, e.g. `npm run witness -- sum_product_clean inputs/sum_product.json`.
+`npm run witness -- sum_product_clean` reuses `inputs/sum_product.json` when `inputs/sum_product_clean.json` is absent.
 
 Clean declares every circuit input as public, so `public.json` also contains the inputs (`["7", "12", "3", "4"]` instead of circom's `["7", "12"]`). The inputs are not hidden by the proof.
 

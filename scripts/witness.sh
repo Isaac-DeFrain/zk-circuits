@@ -1,12 +1,21 @@
 #!/usr/bin/env bash
 # Compute the witness for a circuit from an input JSON file.
-# Usage: witness.sh [circuit] [input.json] (defaults to $CIRCUIT and inputs/$CIRCUIT.json)
+# Usage: witness.sh [circuit] [input.json]
+# Defaults to inputs/$CIRCUIT.json; for CIRCUIT_clean, falls back to inputs/CIRCUIT.json.
 set -euo pipefail
 
 # shellcheck source=scripts/common.sh
 source "$(dirname "$0")/common.sh" "$@"
 
-input="${2:-inputs/${CIRCUIT}.json}"
+if [[ -n "${2:-}" ]]; then
+  input="$2"
+else
+  input="inputs/${CIRCUIT}.json"
+  # Clean exports use CIRCUIT_clean; reuse the base circuit's input when present
+  if [[ ! -f "$input" && "$CIRCUIT" == *_clean ]]; then
+    input="inputs/${CIRCUIT%_clean}.json"
+  fi
+fi
 wasm="$OUT_DIR/${CIRCUIT}_js/$CIRCUIT.wasm"
 witness="$OUT_DIR/witness.wtns"
 
