@@ -118,8 +118,8 @@ See [lakefile](/lean/lakefile.lean) for naming conventions.
 
 ## R1CS info
 
-For more information about a R1CS compiled circuit `outputs/<circuit>/<circuit>.r1cs`
+Print snarkjs info for a compiled circuit's R1CS. See [`r1cs-info.sh`](/scripts/r1cs-info.sh).
 
 ```shell
-npx snarkjs r1cs info outputs/<circuit>/<circuit>.r1cs
+npm run r1cs-info -- <circuit>
 ```
