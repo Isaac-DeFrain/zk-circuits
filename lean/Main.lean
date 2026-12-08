@@ -1,5 +1,6 @@
 module
 
+import ZkCircuits.Poly
 import ZkCircuits.SumProduct
 
 /-!
@@ -12,13 +13,17 @@ Writes `<outDir>/<stem>.r1cs` and `<outDir>/<stem>_js/<stem>.wasm`, the same lay
 
 public section
 
+open ZkCircuits
+
 /-- Compiled artifacts of a circuit: the witness-generation WASM and the binary R1CS. -/
 structure Artifacts where
   wasm : Except String ByteArray
   r1cs : Except String ByteArray
 
-def circuits : List (String × Artifacts) :=
-  [("sum_product", ⟨ZkCircuits.SumProduct.wasm, ZkCircuits.SumProduct.r1cs⟩)]
+def circuits : List (String × Artifacts) := [
+  ("sum_product", ⟨SumProduct.wasm, SumProduct.r1cs⟩),
+  ("poly", ⟨Poly.wasm, Poly.r1cs⟩)
+]
 
 def unwrap (what : String) : Except String ByteArray → IO ByteArray
   | .ok bytes => pure bytes

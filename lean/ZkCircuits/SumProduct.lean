@@ -1,9 +1,6 @@
 module
 
-public import Clean.Backends.Circom.Compile
-public import Clean.Backends.Circom.R1CS
-public import Clean.Gadgets.Equality
-public import Clean.Specs.Poseidon
+public import ZkCircuits.Common
 
 /-!
 Clean port of circuits/sum_product.circom
@@ -11,12 +8,9 @@ Clean port of circuits/sum_product.circom
 
 @[expose] public section
 
-open Clean Backends.Circom
+open Clean Backends.Circom ZkCircuits.Common
 
 namespace ZkCircuits.SumProduct
-
-/-- BN254 scalar field, matching the bn128 powers of tau ceremony. -/
-abbrev F := Specs.Poseidon.F
 
 def main (a b : Expression F) : Circuit F (Expression F × Expression F) := do
   let sum <== a + b
@@ -31,13 +25,8 @@ def outputVarIdx : List ℕ := [2, 3]
 def ops : List (Operation F) :=
   (main (varFromOffset field 0) (varFromOffset field 1)).operations inputNames.length
 
-/-- BN254 needs 4 64-bit limbs. -/
-def numWords : ℕ := 4
+def wasm : Except String ByteArray := compileWasm inputNames outputVarIdx ops
 
-def wasm : Except String ByteArray :=
-  compileModule Specs.Poseidon.BN254_PRIME inputNames.length inputNames outputVarIdx ops numWords
-
-def r1cs : Except String ByteArray :=
-  compileR1CSBin Specs.Poseidon.BN254_PRIME inputNames.length inputNames outputVarIdx ops numWords
+def r1cs : Except String ByteArray := compileR1cs inputNames outputVarIdx ops
 
 end ZkCircuits.SumProduct
