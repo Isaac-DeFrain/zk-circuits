@@ -24,8 +24,6 @@ template VerifyMerkleProof(levels) {
     signal input pathIndices[levels];   // 0 = left, 1 = right
     signal input root;                  // merkle root
 
-    signal output isValid;              // 1 = valid, 0 = invalid
-
     component selectors[levels];
     component hashers[levels];
 
