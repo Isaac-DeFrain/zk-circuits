@@ -36,23 +36,19 @@ def main (levels : Nat) (leaf : Expression F)
 
 def levels : Nat := 3
 
-def names (stem: String) :=
-  List.range levels |>.map fun i => s!"{stem}[{i}]"
+def inputs : InputSpec :=
+  [("leaf", 1), ("pathElements", levels), ("pathIndices", levels), ("root", 1)]
 
-def inputNames : List String :=
-  ["leaf"]
-  ++ names "pathElement"
-  ++ names "pathIndex"
-  ++ ["root"]
+def inputNames : List String := inputs.names
 
 def outputVarIdx : List Nat := [1 + inputNames.length]
 
 def ops : List (Operation F) :=
   (main levels
-    (varFromOffset field 0)                       -- leaf
-    (varFromOffset (fields levels) 1)             -- pathElements[levels]
-    (varFromOffset (fields levels) (1 + levels))  -- pathIndices[levels]
-    (varFromOffset field (1 + 2 * levels))        -- root
+    (varFromOffset field (inputs.offset 0))
+    (varFromOffset (fields levels) (inputs.offset 1))
+    (varFromOffset (fields levels) (inputs.offset 2))
+    (varFromOffset field (inputs.offset 3))
   ).operations inputNames.length
 
 def wasm : Except String ByteArray := compileWasm inputNames outputVarIdx ops

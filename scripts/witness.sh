@@ -27,7 +27,17 @@ for required in "$input" "$wasm"; do
   fi
 done
 
+# flatten the input arrays for Clean circuits
+wtns_input="$input"
+flatten_tmp=""
+if [[ "$CIRCUIT" == *_clean && ! -f "inputs/${CIRCUIT}.json" ]]; then
+  flatten_tmp="$(mktemp)"
+  trap 'rm -f "$flatten_tmp"' EXIT
+  node src/inputs.js "$input" "$flatten_tmp"
+  wtns_input="$flatten_tmp"
+fi
+
 # generate witness (works for both circom- and Clean-built wasm)
-npx snarkjs wtns calculate "$wasm" "$input" "$witness"
+npx snarkjs wtns calculate "$wasm" "$wtns_input" "$witness"
 
 echo "Wrote $witness"

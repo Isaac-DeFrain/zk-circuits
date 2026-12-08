@@ -117,7 +117,7 @@ Then compile, and use `<circuit>_clean` for the remaining steps:
 npm run compile-clean -- <circuit>
 ```
 
-`npm run witness -- sum_product_clean` reuses `inputs/sum_product.json` when `inputs/sum_product_clean.json` is absent.
+`npm run witness -- sum_product_clean` reuses `inputs/sum_product.json` when `inputs/sum_product_clean.json` is absent. For `_clean` circuits without `inputs/<circuit>_clean.json`, array fields in the base input JSON are flattened automatically for witness generation (e.g. `pathElements` → `pathElements[0]`, ...).
 
 Clean declares every circuit input as public, so `public.json` also contains the inputs (`["7", "12", "3", "4"]` instead of circom's `["7", "12"]`). The inputs are not hidden by the proof.
 

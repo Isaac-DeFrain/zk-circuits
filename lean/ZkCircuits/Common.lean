@@ -11,6 +11,22 @@ open Clean Backends.Circom
 
 namespace ZkCircuits.Common
 
+/-- Flattens an array of values into separate input names. Used with `src/inputs.js`. -/
+def flattenArray (arrayName: String) (n : Nat) :=
+  List.range n |>.map (s!"{arrayName}[{·}]")
+
+/-- Circuit inputs in signal order: (name, size); size 1 is a scalar. -/
+abbrev InputSpec := List (String × Nat)
+
+/-- Flat input names, `name[i]` for arrays, matching the flattened input JSON. -/
+def InputSpec.names (spec : InputSpec) : List String :=
+  spec.flatMap fun (name, size) =>
+    if size == 1 then [name] else flattenArray name size
+
+/-- Variable offset of the `k`-th input: the sum of the sizes before it. -/
+def InputSpec.offset (spec : InputSpec) (k : Nat) : Nat :=
+  spec.take k |>.map (·.2) |>.sum
+
 /-- BN254 scalar field, matching the bn128 powers of tau ceremony. -/
 abbrev F := Specs.Poseidon.F
 
