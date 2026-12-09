@@ -24,15 +24,13 @@ def selectors (input : Vector (Expression F) 2) (s : Expression F)
   return #[out0, out1].toVector
 
 def main (levels : Nat) (leaf : Expression F)
-  (pathElements pathIndices : Vector (Expression F) levels)
-  (root : Expression F)
-    : Circuit F (Expression F) := do
+  (pathElements pathIndices : Vector (Expression F) levels) (root : Expression F)
+    : Circuit F Unit := do
   let computedRoot ← Circuit.foldlRangeDynamic levels leaf fun hash i => do
     let swapped ← selectors #[hash, pathElements[i]].toVector pathIndices[i]
     Circomlib.Poseidon.Poseidon2.circuit swapped
 
   root === computedRoot
-  return computedRoot
 
 def levels : Nat := 3
 
@@ -45,10 +43,10 @@ def outputVarIdx : List Nat := [1 + inputNames.length]
 
 def ops : List (Operation F) :=
   (main levels
-    (varFromOffset field (inputs.offset 0))
-    (varFromOffset (fields levels) (inputs.offset 1))
-    (varFromOffset (fields levels) (inputs.offset 2))
-    (varFromOffset field (inputs.offset 3))
+    (varFromOffset field (inputs.offset 0))           -- leaf
+    (varFromOffset (fields levels) (inputs.offset 1)) -- pathElements
+    (varFromOffset (fields levels) (inputs.offset 2)) -- pathIndices
+    (varFromOffset field (inputs.offset 3))           -- root
   ).operations inputNames.length
 
 def wasm : Except String ByteArray := compileWasm inputNames outputVarIdx ops
